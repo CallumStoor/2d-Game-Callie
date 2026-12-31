@@ -2,26 +2,32 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] int maxHealth = 10;
+    [SerializeField] protected float maxHealth = 10;
 
-    [SerializeField] private int currentHealth;
+    [SerializeField] protected float currentHealth;
 
     private void Start()
     {
         currentHealth = maxHealth;
     }
 
-    public int GetHealth()
+    public float GetHealth()
     {
         return currentHealth;
     }
 
-    public void AddHealth(int value)
+    public float GetHealthPercent()
+    {
+        Debug.Log("Health Percent: " + currentHealth/maxHealth);
+        return currentHealth / maxHealth;
+    }
+
+    public void AddHealth(float value)
     {
         currentHealth = Mathf.Clamp(currentHealth + value, 0, maxHealth);
     }
 
-    public void RemoveHealth(int value)
+    public virtual void RemoveHealth(float value)
     {
         currentHealth = Mathf.Clamp(currentHealth - value, 0, maxHealth);
 

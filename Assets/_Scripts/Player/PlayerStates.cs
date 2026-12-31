@@ -18,7 +18,7 @@ public class PlayerStates : MonoBehaviour
 
     public void ChangeState(PlayerState state)
     {
-        if (currentState != state) { return; }
+        if (currentState == state) { return; }
 
         currentState = state;
     }
